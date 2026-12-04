@@ -15,7 +15,7 @@ display_status: Beta · Testnet
 features:
     - Create a wallet or import one from a recovery phrase, a hex seed, or an encrypted MyQRLWallet wallet file
     - Send and receive Quanta and QRC-20 tokens, view NFTs grouped by collection, keep an address book
-    - Transaction history with links to the ZondScan explorer and a notification when a transaction confirms
+    - Transaction history with links to the ShorScan explorer and a notification when a transaction confirms
     - dApp provider announced over EIP-6963, so it coexists with the QRL web3 wallet in dApp wallet pickers
     - Popup and side panel modes, MV3, keys encrypted on the device and locked when the service worker stops
 gallery:
