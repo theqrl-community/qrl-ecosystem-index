@@ -102,5 +102,5 @@ Claims are signed in the MyQRLWallet Extension, the QRL Web3 Wallet, or a web
 or phone wallet paired through QRL Connect.
 
 QNS runs on a QRL 2.0 test network today, and registration there is free.
-The contracts have had internal reviews only; no outside security audit has
-been done yet.
+Test names will not carry over to mainnet. The contracts have had internal
+reviews only; no outside security audit has been done yet.

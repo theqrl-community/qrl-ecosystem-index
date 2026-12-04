@@ -59,7 +59,7 @@ gallery:
     caption: Transaction list with type, sender, recipient, block, and amount in Quanta.
   - type: image
     path: shorscan/validators.jpg
-    caption: Validator dashboard with epoch progress, staking totals, status distribution, and stake over time.
+    caption: Validator dashboard with epoch progress, validator counts, total stake, and sync committee participation.
   - type: image
     path: shorscan/learn.jpg
     caption: Learn section with plain-English guides to QRL 2.0, units, staking, and the explorer.

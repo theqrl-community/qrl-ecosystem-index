@@ -27,10 +27,7 @@ gallery:
       caption: Platform overview listing the web wallet, desktop app, mobile app for iPhone and Android, and browser extension.
     - type: image
       path: myqrlwallet/self-custody.jpg
-      caption: Self-custody, ML-DSA-87 signatures, and open source code explained on the home page.
-    - type: image
-      path: myqrlwallet/ecosystem.jpg
-      caption: Ecosystem list linking the wallet to QuantaSwap, QuantaPool, ShorScan, .qrl names, and the Connect SDK.
+      caption: Self-custody, ML-DSA-87 signatures, and open source code, with the ecosystem list of QuantaSwap, QuantaPool, ShorScan, .qrl names, and the Connect SDK.
 id: myqrlwallet
 keywords:
     - wallet
