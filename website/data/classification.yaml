@@ -151,6 +151,9 @@ capabilities:
   - id: mining-pool
     label: Mining pools
     description: Services that coordinate proof-of-work miners and payouts.
+  - id: naming
+    label: Naming
+    description: Name services that map readable names to QRL addresses and records.
   - id: news
     label: News & media
     description: Reporting, media, and recurring updates about QRL and its ecosystem.
@@ -222,6 +225,10 @@ networks:
     label: QRL 2.0 Testnet V2
     generation: "2.0"
     environment: testnet
+  - id: qrl-2-release-candidate
+    label: QRL 2.0 Release Candidate
+    generation: "2.0"
+    environment: release-candidate
   - id: qrl-2-devnet
     label: QRL 2.0 Devnet
     generation: "2.0"

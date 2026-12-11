@@ -7,17 +7,18 @@
     {{- $include := false -}}
     {{- $environments := .Params.qrl_environments | default (slice) -}}
     {{- $qrlGenerations := .Params.qrl_generations | default (slice) -}}
+    {{- $publicTestNetwork := or (in $environments "testnet") (in $environments "release-candidate") -}}
     {{- if in $qrlGenerations "2.0" -}}
         {{- if eq $group "infrastructure" -}}
-            {{- $include = and (eq .Params.project_type "infrastructure") (in $environments "testnet") -}}
+            {{- $include = and (eq .Params.project_type "infrastructure") $publicTestNetwork -}}
         {{- else if eq $group "wallets" -}}
-            {{- $include = and (in .Params.capabilities "wallet") (in $environments "testnet") -}}
+            {{- $include = and (in .Params.capabilities "wallet") $publicTestNetwork -}}
         {{- else if eq $group "tooling" -}}
             {{- $include = eq .Params.project_type "tooling" -}}
         {{- else if eq $group "explorers" -}}
-            {{- $include = and (in .Params.capabilities "explorer") (in $environments "testnet") -}}
+            {{- $include = and (in .Params.capabilities "explorer") $publicTestNetwork -}}
         {{- else if eq $group "dapps" -}}
-            {{- $include = and (eq .Params.project_type "protocol") (in $environments "testnet") -}}
+            {{- $include = and (eq .Params.project_type "protocol") $publicTestNetwork -}}
         {{- end -}}
     {{- end -}}
     {{- if $include }}{{ $matches = $matches | append . }}{{ end -}}

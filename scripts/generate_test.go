@@ -520,3 +520,17 @@ func TestFitImageDimensionsPreservesGalleryImageAspectRatio(t *testing.T) {
 		})
 	}
 }
+
+func TestLegacyProjectAliasesIncludePreviousIDs(t *testing.T) {
+	got := legacyProjectAliases(Project{ID: "shorscan", PreviousIDs: []string{"zondscan"}})
+	want := []string{
+		"/projects/active/shorscan/",
+		"/projects/archived/shorscan/",
+		"/projects/zondscan/",
+		"/projects/active/zondscan/",
+		"/projects/archived/zondscan/",
+	}
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("legacyProjectAliases() = %v, want %v", got, want)
+	}
+}

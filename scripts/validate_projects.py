@@ -348,6 +348,26 @@ def validate_project(
     return errors
 
 
+def validate_previous_ids(records: list[tuple[Path, dict[str, Any]]]) -> list[str]:
+    """Previous IDs become redirects, so each must point at exactly one project."""
+    errors: list[str] = []
+    current_ids = {data.get("id") for _, data in records}
+    owners: dict[str, str] = {}
+    for path, data in records:
+        relative_path = path.relative_to(ROOT)
+        for previous_id in data.get("previous_ids") or []:
+            if previous_id in current_ids:
+                errors.append(
+                    f"{relative_path}: previous id {previous_id!r} is the id of a current project"
+                )
+            if previous_id in owners and owners[previous_id] != data.get("id"):
+                errors.append(
+                    f"{relative_path}: previous id {previous_id!r} is also claimed by {owners[previous_id]!r}"
+                )
+            owners.setdefault(previous_id, data.get("id"))
+    return errors
+
+
 def collect_errors() -> list[str]:
     classification, schema = load_contract()
     errors = validate_metadata(classification, schema)
@@ -364,6 +384,7 @@ def collect_errors() -> list[str]:
     all_ids = set(ids)
     for path, data in records:
         errors.extend(validate_project(path, data, schema, classification, all_ids))
+    errors.extend(validate_previous_ids(records))
     used_capabilities = {
         capability
         for _, data in records

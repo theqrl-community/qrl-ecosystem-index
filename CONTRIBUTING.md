@@ -6,7 +6,7 @@ Project records use schema v6. Start from `projects/template.yaml`; legacy field
 
 ## Before submitting
 
-- Use a stable lowercase, hyphenated `id`. The filename must be `<id>.yaml`, and existing IDs and `/projects/<id>/` URLs must not change during a rename.
+- Use a stable lowercase, hyphenated `id`. The filename must be `<id>.yaml`. Keep an existing ID when a project is renamed if you can; if the ID has to change, add the old one to `previous_ids` so `/projects/<old-id>/` redirects to the new page.
 - Put `availability: archived` records in `projects/archived/`. Put every other availability in `projects/active/`.
 - Describe only features and relationships that can be checked from public project material.
 - Avoid branding that could imply QRL Foundation ownership or endorsement. If a name uses “QRL,” make the publisher and any non-official status clear.
@@ -54,7 +54,7 @@ Protocols must include at least one `deployments` record.
 
 | Audience | Controlled capabilities |
 |---|---|
-| Users and ecosystem | `analytics`, `atomic-swap`, `dex`, `education`, `explorer`, `faucet`, `hardware-wallet`, `liquid-staking`, `marketplace`, `news`, `notarization`, `oracle`, `payments`, `prediction-market`, `staking`, `wallet` |
+| Users and ecosystem | `analytics`, `atomic-swap`, `dex`, `education`, `explorer`, `faucet`, `hardware-wallet`, `liquid-staking`, `marketplace`, `naming`, `news`, `notarization`, `oracle`, `payments`, `prediction-market`, `staking`, `wallet` |
 | Builders and operators | `cli`, `compiler`, `contract-template`, `deployment`, `key-management`, `library`, `mining-pool`, `node-client`, `rpc`, `sdk`, `token-creator`, `validator`, `wallet-connector` |
 
 `platforms` is required, but may be empty when it does not apply. Its controlled values are `web`, `browser-extension`, `desktop`, and `mobile`. Platforms are searchable and filterable but do not create taxonomy pages.
@@ -72,10 +72,10 @@ Lifecycle is split into separate facts:
 QRL metadata is also split:
 
 - `qrl_relationship`: `native`, `deployed`, `integrated`, or `ecosystem-resource`.
-- `qrl_support`: generations and environments the software or resource supports.
+- `qrl_support`: generations and environments the software or resource supports. Environments are `mainnet` (1.x only), `testnet`, `release-candidate` (2.0 only), `devnet` (2.0 only), and `local-private`.
 - `deployments`: concrete deployments with a stable ID, controlled network, operational state, identifiers, evidence links, and source-verification state.
 
-Controlled deployment networks are `qrl-1-mainnet`, `qrl-1-testnet`, `qrl-1-local-private`, `qrl-2-testnet-v2`, `qrl-2-devnet`, and `qrl-2-local-private`. QRL 2.0 mainnet is not available as a value.
+Controlled deployment networks are `qrl-1-mainnet`, `qrl-1-testnet`, `qrl-1-local-private`, `qrl-2-testnet-v2`, `qrl-2-release-candidate`, `qrl-2-devnet`, and `qrl-2-local-private`. QRL 2.0 mainnet is not available as a value.
 
 Cross-field rules include:
 
@@ -95,7 +95,7 @@ Cross-field rules include:
 
 Dates maintained by this directory are `listed_at` and `data_updated_at`. Optional factual dates are `project_launched_at`, `last_release_at`, and `last_verified_at`.
 
-Use `relationships` to connect existing project IDs through `fork-of`, `successor-to`, `frontend-for`, `uses-protocol`, or `part-of`. Use `previous_names` for renames. Tokens and collections may be attached through `assets`; they are not standalone project types.
+Use `relationships` to connect existing project IDs through `fork-of`, `successor-to`, `frontend-for`, `uses-protocol`, or `part-of`. Use `previous_names` for renames, and `previous_ids` for any IDs the project was listed under before. A previous ID cannot be a current project's ID or be claimed by another project. Tokens and collections may be attached through `assets`; they are not standalone project types.
 
 ## Security reviews and evidence
 
