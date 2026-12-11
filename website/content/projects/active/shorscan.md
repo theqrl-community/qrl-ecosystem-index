@@ -2,6 +2,9 @@
 aliases:
     - /projects/active/shorscan/
     - /projects/archived/shorscan/
+    - /projects/zondscan/
+    - /projects/active/zondscan/
+    - /projects/archived/zondscan/
 availability: live
 capabilities:
     - explorer
@@ -9,7 +12,7 @@ capabilities:
     - faucet
 categories:
     - network-operations
-data_updated_at: "2026-12-04"
+data_updated_at: "2026-12-11"
 description: A QRL 2.0 block explorer for browsing blocks, transactions, smart contracts, validators, addresses, and chain activity.
 display_status: Beta · Testnet
 features:
@@ -53,6 +56,8 @@ maintainers:
 maturity: beta
 platforms:
     - web
+previous_names:
+    - ZondScan
 primary_category: network-operations
 primary_link:
     type: website

@@ -30,7 +30,7 @@ qrl_relationship: native
 qrl_support:
   - generation: "2.0" # 1.x | 2.0
     environments:
-      - testnet # mainnet (1.x only) | testnet | devnet (2.0 only) | local-private
+      - testnet # mainnet (1.x only) | testnet | release-candidate (2.0 only) | devnet (2.0 only) | local-private
     # evidence:
     #   - https://docs.example.com/qrl-support
 
@@ -110,6 +110,9 @@ features:
 #     project_id: existing-project-id
 # previous_names:
 #   - Previous Project Name
+# After renaming a project's id, list the old id so its old page redirects here.
+# previous_ids:
+#   - previous-project-id
 
 # Tokens or collections may be attached to a project; they are not project types.
 # assets:

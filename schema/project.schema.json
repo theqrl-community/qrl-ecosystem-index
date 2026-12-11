@@ -138,6 +138,14 @@
       "uniqueItems": true,
       "items": { "type": "string", "minLength": 1 }
     },
+    "previous_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      }
+    },
     "assets": {
       "type": "array",
       "items": { "$ref": "#/$defs/asset" }
@@ -220,6 +228,7 @@
         "liquid-staking",
         "marketplace",
         "mining-pool",
+        "naming",
         "news",
         "node-client",
         "notarization",
@@ -252,7 +261,7 @@
           "uniqueItems": true,
           "items": {
             "type": "string",
-            "enum": ["mainnet", "testnet", "devnet", "local-private"]
+            "enum": ["mainnet", "testnet", "release-candidate", "devnet", "local-private"]
           }
         },
         "evidence": {
@@ -277,6 +286,7 @@
             "qrl-1-testnet",
             "qrl-1-local-private",
             "qrl-2-testnet-v2",
+            "qrl-2-release-candidate",
             "qrl-2-devnet",
             "qrl-2-local-private"
           ]

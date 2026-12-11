@@ -4,7 +4,7 @@ project_type: application
 primary_category: identity-naming-privacy
 secondary_categories: []
 capabilities:
-  - sdk
+  - naming
 platforms:
   - web
 keywords:
@@ -44,7 +44,7 @@ links:
   - type: social
     url: https://x.com/DigitalGuards
 listed_at: '2026-12-04'
-data_updated_at: '2026-12-04'
+data_updated_at: '2026-12-11'
 features:
   - Search, claim and manage .qrl names in the browser at dotqrl.com
   - A name points to a QRL 2.0 address, and an address can set a primary name

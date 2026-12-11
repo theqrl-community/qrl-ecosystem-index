@@ -284,5 +284,33 @@ class ValidateProjectsTest(unittest.TestCase):
         self.assertTrue(validate_projects.validate_metadata(self.classification, altered))
 
 
+class ValidatePreviousIdsTest(unittest.TestCase):
+    def records(self, *projects):
+        root = validate_projects.ROOT
+        return [(root / "projects" / "active" / f"{project['id']}.yaml", project) for project in projects]
+
+    def test_accepts_unclaimed_previous_id(self):
+        records = self.records({"id": "shorscan", "previous_ids": ["zondscan"]}, {"id": "other"})
+        self.assertEqual(validate_projects.validate_previous_ids(records), [])
+
+    def test_rejects_previous_id_that_is_a_current_project(self):
+        records = self.records({"id": "shorscan", "previous_ids": ["other"]}, {"id": "other"})
+        errors = validate_projects.validate_previous_ids(records)
+        self.assertTrue(any("is the id of a current project" in error for error in errors))
+
+    def test_rejects_own_id_as_previous_id(self):
+        records = self.records({"id": "shorscan", "previous_ids": ["shorscan"]})
+        errors = validate_projects.validate_previous_ids(records)
+        self.assertTrue(any("is the id of a current project" in error for error in errors))
+
+    def test_rejects_previous_id_claimed_twice(self):
+        records = self.records(
+            {"id": "shorscan", "previous_ids": ["zondscan"]},
+            {"id": "other", "previous_ids": ["zondscan"]},
+        )
+        errors = validate_projects.validate_previous_ids(records)
+        self.assertTrue(any("also claimed by 'shorscan'" in error for error in errors))
+
+
 if __name__ == "__main__":
     unittest.main()

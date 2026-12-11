@@ -54,6 +54,7 @@ type Project struct {
 	Evidence            []Evidence       `yaml:"evidence,omitempty" json:"evidence,omitempty"`
 	Relationships       []Relationship   `yaml:"relationships,omitempty" json:"relationships,omitempty"`
 	PreviousNames       []string         `yaml:"previous_names,omitempty" json:"previous_names,omitempty"`
+	PreviousIDs         []string         `yaml:"previous_ids,omitempty" json:"previous_ids,omitempty"`
 	Assets              []Asset          `yaml:"assets,omitempty" json:"assets,omitempty"`
 	ListedAt            string           `yaml:"listed_at" json:"listed_at"`
 	DataUpdatedAt       string           `yaml:"data_updated_at" json:"data_updated_at"`
@@ -632,11 +633,22 @@ func projectPermalink(p Project) string {
 	return "/projects/" + p.ID + "/"
 }
 
+// legacyProjectAliases lists old URLs that Hugo should redirect to the
+// project page: the former status-directory URLs for the current ID, and every
+// URL a previous ID was published under.
 func legacyProjectAliases(p Project) []string {
-	return []string{
+	aliases := []string{
 		"/projects/active/" + p.ID + "/",
 		"/projects/archived/" + p.ID + "/",
 	}
+	for _, previousID := range p.PreviousIDs {
+		aliases = append(aliases,
+			"/projects/"+previousID+"/",
+			"/projects/active/"+previousID+"/",
+			"/projects/archived/"+previousID+"/",
+		)
+	}
+	return aliases
 }
 
 func generateJSONIndex(projects []Project) {
@@ -775,6 +787,15 @@ func qrlEnvironments(p Project) []string {
 	return values
 }
 
+func environmentLabel(environment string) string {
+	switch environment {
+	case "local-private":
+		return "Local/Private"
+	default:
+		return strings.Title(strings.ReplaceAll(environment, "-", " "))
+	}
+}
+
 func displayStatus(p Project) string {
 	if p.Availability != "" && p.Availability != "live" {
 		return strings.Title(strings.ReplaceAll(p.Availability, "-", " "))
@@ -786,7 +807,7 @@ func displayStatus(p Project) string {
 	}
 	labels := make([]string, 0, len(environments))
 	for _, environment := range environments {
-		labels = append(labels, strings.Title(strings.ReplaceAll(environment, "-", "/")))
+		labels = append(labels, environmentLabel(environment))
 	}
 	return maturity + " · " + strings.Join(labels, " + ")
 }
@@ -1286,7 +1307,7 @@ func projectCardBadges(project Project) []string {
 			if len(badges) == 3 {
 				break
 			}
-			label := strings.Title(strings.ReplaceAll(environment, "-", "/"))
+			label := environmentLabel(environment)
 			if !containsString(badges, label) {
 				badges = append(badges, label)
 			}
