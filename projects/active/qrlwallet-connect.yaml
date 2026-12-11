@@ -39,7 +39,7 @@ links:
   - type: documentation
     url: https://github.com/DigitalGuards/myqrlwallet-connect/blob/main/docs/JSON-RPC-REFERENCE.md
   - type: application
-    url: https://zondscan.com/dapp-example/
+    url: https://shorscan.com/dapp-example/
     label: Live demo dApp
     platform: web
 listed_at: '2026-06-11'
@@ -60,7 +60,7 @@ long_description: |
   The SDK exposes an EIP-1193 style provider with EIP-6963 announcement, so
   it coexists with browser extension wallets in dApp wallet pickers. Sessions
   persist across page reloads and app relaunches with automatic reconnection.
-  A live integration example is hosted at zondscan.com/dapp-example.
+  A live integration example is hosted at shorscan.com/dapp-example.
 logos:
   - path: qrlwallet-connect/icon.png
     description: MyQRLWallet logo
@@ -70,4 +70,4 @@ gallery:
     caption: Pairing a dApp with the wallet by scanning the QR code, or opening the web or desktop wallet directly.
   - type: image
     path: qrlwallet-connect/dapp-example.jpg
-    caption: The live demo dApp on zondscan.com with EIP-6963 wallet discovery and a send-transaction form.
+    caption: The live demo dApp on shorscan.com with EIP-6963 wallet discovery and a send-transaction form.

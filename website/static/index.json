@@ -1,6 +1,6 @@
 {
-  "count": 52,
-  "generated_at": "2026-10-23T00:59:53Z",
+  "count": 53,
+  "generated_at": "2026-12-04T22:23:34Z",
   "projects": [
     {
       "id": "acornswap",
@@ -704,7 +704,7 @@
         }
       ],
       "deployments": [],
-      "description": "A family of wallet applications for QRL 2.0: web wallet, Android app, desktop wallet, and browser extension, with post-quantum dApp connectivity over the QRL Connect relay protocol.",
+      "description": "A family of wallet applications for QRL 2.0: web wallet, iPhone and Android apps, desktop wallet, and browser extension, with post-quantum dApp connectivity over the QRL Connect relay protocol.",
       "primary_url": "https://myqrlwallet.com/",
       "source_availability": "full",
       "repositories": [
@@ -742,6 +742,12 @@
           "type": "application",
           "url": "https://qrlwallet.com/",
           "platform": "web wallet"
+        },
+        {
+          "type": "app-store",
+          "url": "https://apps.apple.com/app/id6758100237",
+          "label": "App Store",
+          "platform": "iphone"
         },
         {
           "type": "application",
@@ -881,6 +887,66 @@
           "primary": true
         }
       ]
+    },
+    {
+      "id": "qns",
+      "name": "QNS",
+      "project_type": "application",
+      "primary_category": "identity-naming-privacy",
+      "secondary_categories": [],
+      "capabilities": [
+        "sdk"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "keywords": [
+        "name-service",
+        "ens",
+        "hyperion",
+        "qrl-names"
+      ],
+      "maturity": "prototype",
+      "availability": "live",
+      "display_status": "Prototype · Testnet",
+      "qrl_relationship": "native",
+      "qrl_support": [
+        {
+          "generation": "2.0",
+          "environments": [
+            "testnet"
+          ]
+        }
+      ],
+      "deployments": [],
+      "description": "QNS, the QRL Name Service, gives a QRL 2.0 address a readable .qrl name. Search a name, claim it from your wallet, and set its records. A port of ENS v1 written in Hyperion, running on a QRL 2.0 test network.",
+      "primary_url": "https://dotqrl.com/",
+      "source_availability": "full",
+      "repositories": [
+        {
+          "id": "main",
+          "role": "contracts",
+          "url": "https://github.com/DigitalGuards/myqrlwallet-qns",
+          "license": "GPL-3.0"
+        }
+      ],
+      "links": [
+        {
+          "type": "website",
+          "url": "https://dotqrl.com/"
+        },
+        {
+          "type": "application",
+          "url": "https://dotqrl.com/",
+          "platform": "web",
+          "primary": true
+        },
+        {
+          "type": "social",
+          "url": "https://x.com/DigitalGuards"
+        }
+      ],
+      "logo": "/images/logos/qns/icon.png"
     },
     {
       "id": "qrc20-factory",
@@ -2194,7 +2260,7 @@
         },
         {
           "type": "application",
-          "url": "https://zondscan.com/dapp-example/",
+          "url": "https://shorscan.com/dapp-example/",
           "label": "Live demo dApp",
           "platform": "web"
         }
@@ -2674,6 +2740,57 @@
       ]
     },
     {
+      "id": "shorscan",
+      "name": "ShorScan",
+      "project_type": "application",
+      "primary_category": "network-operations",
+      "secondary_categories": [],
+      "capabilities": [
+        "explorer",
+        "analytics",
+        "faucet"
+      ],
+      "platforms": [
+        "web"
+      ],
+      "keywords": [
+        "explorer",
+        "validators"
+      ],
+      "maturity": "beta",
+      "availability": "live",
+      "display_status": "Beta · Testnet",
+      "qrl_relationship": "native",
+      "qrl_support": [
+        {
+          "generation": "2.0",
+          "environments": [
+            "testnet"
+          ]
+        }
+      ],
+      "deployments": [],
+      "description": "A QRL 2.0 block explorer for browsing blocks, transactions, smart contracts, validators, addresses, and chain activity.",
+      "primary_url": "https://shorscan.com/",
+      "source_availability": "full",
+      "repositories": [
+        {
+          "id": "main",
+          "role": "client",
+          "url": "https://github.com/DigitalGuards/shorscan",
+          "license": "MIT"
+        }
+      ],
+      "links": [
+        {
+          "type": "website",
+          "url": "https://shorscan.com/",
+          "primary": true
+        }
+      ],
+      "logo": "/images/logos/shorscan/icon.png"
+    },
+    {
       "id": "squirrel-game",
       "name": "Squirrel Game",
       "project_type": "protocol",
@@ -2899,58 +3016,6 @@
           "primary": true
         }
       ]
-    },
-    {
-      "id": "zondscan",
-      "name": "ZondScan",
-      "project_type": "application",
-      "primary_category": "network-operations",
-      "secondary_categories": [],
-      "capabilities": [
-        "explorer",
-        "analytics",
-        "faucet"
-      ],
-      "platforms": [
-        "web"
-      ],
-      "keywords": [
-        "explorer",
-        "zond",
-        "validators"
-      ],
-      "maturity": "beta",
-      "availability": "live",
-      "display_status": "Beta · Testnet",
-      "qrl_relationship": "native",
-      "qrl_support": [
-        {
-          "generation": "2.0",
-          "environments": [
-            "testnet"
-          ]
-        }
-      ],
-      "deployments": [],
-      "description": "A QRL Zond network explorer for browsing blocks, transactions, smart contracts, validators, addresses, and chain activity.",
-      "primary_url": "https://zondscan.com/",
-      "source_availability": "full",
-      "repositories": [
-        {
-          "id": "main",
-          "role": "client",
-          "url": "https://github.com/DigitalGuards/zondscan",
-          "license": "MIT"
-        }
-      ],
-      "links": [
-        {
-          "type": "website",
-          "url": "https://zondscan.com/",
-          "primary": true
-        }
-      ],
-      "logo": "/images/logos/zondscan/icon.png"
     }
   ],
   "schema_version": 6

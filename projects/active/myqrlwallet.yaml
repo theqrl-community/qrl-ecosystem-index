@@ -23,7 +23,7 @@ qrl_support:
     environments:
       - testnet
 description: |
-  A family of wallet applications for QRL 2.0: web wallet, Android app, desktop wallet, and browser extension, with post-quantum dApp connectivity over the QRL Connect relay protocol.
+  A family of wallet applications for QRL 2.0: web wallet, iPhone and Android apps, desktop wallet, and browser extension, with post-quantum dApp connectivity over the QRL Connect relay protocol.
 publisher:
   name: DigitalGuards
   url: https://github.com/DigitalGuards/myqrlwallet-frontend/
@@ -55,6 +55,10 @@ links:
   - type: application
     url: https://qrlwallet.com/
     platform: web wallet
+  - type: app-store
+    url: https://apps.apple.com/app/id6758100237
+    label: App Store
+    platform: iphone
   - type: application
     url: https://play.google.com/store/apps/details?id=com.chiefdg.myqrlwallet
     platform: android
@@ -68,10 +72,10 @@ links:
   - type: social
     url: https://x.com/DigitalGuards
 listed_at: '2026-06-09'
-data_updated_at: '2026-10-05'
+data_updated_at: '2026-12-04'
 features:
   - Web wallet for account creation, transactions, tokens, and NFTs on the quantum-resistant ledger
-  - Android app and hardened Electron desktop wallet
+  - iPhone and Android apps, and a hardened Electron desktop wallet
   - Browser extension (MIT fork of the QRL web3 wallet)
   - dApp connectivity via the QRL Connect relay protocol (ML-KEM-768 + AES-256-GCM, ML-DSA-87 signing)
 logos:
@@ -80,22 +84,20 @@ logos:
 gallery:
   - type: image
     path: myqrlwallet/landing.jpg
-    caption: MyQRLWallet landing page with the wallet suite for web, desktop, Android, and browser.
+    caption: MyQRLWallet home page, the self-custody wallet for QRL 2.0, with the web wallet and desktop app cards.
   - type: image
     path: myqrlwallet/platforms.jpg
-    caption: Platform overview listing the web wallet, desktop app, mobile app, and browser extension.
+    caption: Platform overview listing the web wallet, desktop app, mobile app for iPhone and Android, and browser extension.
   - type: image
     path: myqrlwallet/self-custody.jpg
-    caption: Self-custody, ML-DSA-87 signing, and encrypted dApp connections explained on the landing page.
-  - type: image
-    path: myqrlwallet/ecosystem.jpg
-    caption: Ecosystem section linking the wallet to QuantaSwap and QuantaPool.
+    caption: Self-custody, ML-DSA-87 signatures, and open source code, with the ecosystem list of QuantaSwap, QuantaPool, ShorScan, .qrl names, and the Connect SDK.
 long_description: |
   MyQRLWallet is a DigitalGuards family of wallet applications for QRL 2.0.
   It started as a browser-based web wallet (qrlwallet.com) for creating
   accounts and managing transactions on the quantum-resistant ledger, and has
-  grown into a suite: an Android app on Google Play, a hardened Electron
-  desktop wallet with an isolated signer process, and a browser extension.
+  grown into a suite: an iPhone app on the App Store, an Android app on Google
+  Play, a hardened Electron desktop wallet with an isolated signer process, and
+  a browser extension.
 
   dApps connect to the wallets through the open-source QRL Connect relay
   protocol (ML-KEM-768 key encapsulation with AES-256-GCM transport and
