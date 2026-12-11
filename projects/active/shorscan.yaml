@@ -37,8 +37,12 @@ links:
   - type: website
     url: https://shorscan.com/
     primary: true
+previous_names:
+  - ZondScan
+previous_ids:
+  - zondscan
 listed_at: '2026-06-09'
-data_updated_at: '2026-12-04'
+data_updated_at: '2026-12-11'
 features:
   - Real-time QRL 2.0 blockchain data exploration
   - Transaction, block, smart contract, and validator views

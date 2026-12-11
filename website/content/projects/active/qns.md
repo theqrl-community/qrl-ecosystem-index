@@ -4,10 +4,10 @@ aliases:
     - /projects/archived/qns/
 availability: live
 capabilities:
-    - sdk
+    - naming
 categories:
     - identity-naming-privacy
-data_updated_at: "2026-12-04"
+data_updated_at: "2026-12-11"
 description: QNS, the QRL Name Service, gives a QRL 2.0 address a readable .qrl name. Search a name, claim it from your wallet, and set its records. A port of ENS v1 written in Hyperion, running on a QRL 2.0 test network.
 display_status: Prototype · Testnet
 features:
