@@ -1,0 +1,69 @@
+id: quantumbridge
+name: QuantumBridge
+
+project_type: protocol
+primary_category: interoperability-messaging-data
+secondary_categories:
+  - finance
+capabilities:
+  - atomic-swaps
+platforms:
+  - web
+keywords:
+  - atomic-swap
+  - cross-chain
+  - htlc
+  - sepolia
+  - cctp
+  - mayan
+
+maturity: beta
+availability: live
+
+qrl_relationship: native
+qrl_support:
+  - generation: "2.0"
+    environments:
+      - testnet
+      - release-candidate
+    evidence:
+      - https://explorer.qrl.dev/transaction/0x44b3bc8b68fe265f663bcef4a46f4e3e6801bec74bba2415bce2f11b076acda5015ef1db008eb581c9afab6a53467fa18702eb087b378cfd7d51adab6654c8fb
+
+description: >
+  Open-source QuantaSwap fork for self-custodial atomic swaps between Ethereum
+  Sepolia assets and QRL 2.0 Testnet using HTLCv3, finalized-block verification,
+  and Circle CCTP or Mayan gateway routing. Test tokens only.
+
+publisher:
+  name: QuantumBridge Org
+  url: https://github.com/quantumbridge-org
+maintainers:
+  - name: QuantumBridge Org
+    contact: https://github.com/quantumbridge-org/QuantumBridge
+
+source_availability: full
+repositories:
+  - id: main
+    role: client
+    url: https://github.com/quantumbridge-org/QuantumBridge
+    license: NOASSERTION
+
+links:
+  - type: website
+    url: https://quantum-bridge-omega.vercel.app
+    primary: true
+  - type: source
+    url: https://github.com/quantumbridge-org/QuantumBridge
+
+listed_at: 2026-12-18
+data_updated_at: 2026-12-18
+
+features:
+  - Self-custodial HTLCv3 atomic swaps between Ethereum Sepolia and QRL 2.0 Testnet
+  - Cross-chain gateway routing via Circle CCTP for USDC and Mayan for eligible routes
+  - Independent finalized hub delivery verification before maker-signed QRL quotes
+  - Built-in tracking for recovery, refunds, and deferred credits
+
+relationships:
+  - type: fork-of
+    project_id: quantaswap
