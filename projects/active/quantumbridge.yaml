@@ -6,7 +6,7 @@ primary_category: interoperability-messaging-data
 secondary_categories:
   - finance
 capabilities:
-  - atomic-swaps
+  - atomic-swap
 platforms:
   - web
 keywords:
@@ -52,7 +52,7 @@ links:
   - type: website
     url: https://quantum-bridge-omega.vercel.app
     primary: true
-  - type: source
+  - type: documentation
     url: https://github.com/quantumbridge-org/QuantumBridge
 
 listed_at: 2026-12-18
@@ -67,3 +67,16 @@ features:
 relationships:
   - type: fork-of
     project_id: quantaswap
+
+deployments:
+  - id: qrl-2-release-candidate
+    network: qrl-2-release-candidate
+    operational_state: live
+    identifiers:
+      - type: contract
+        value: "QbD9689e8B11fFB1c41Fa621B0Dd277a29f0676C915b526A1D15240D03862e4aFBEDD19Ca511FCACF2185130bEde180bD152448a1A217d2aB0e14fA92324cBdB9"
+        role: primary
+    evidence:
+      - https://explorer.qrl.dev/transaction/0x44b3bc8b68fe265f663bcef4a46f4e3e6801bec74bba2415bce2f11b076acda5015ef1db008eb581c9afab6a53467fa18702eb087b378cfd7d51adab6654c8fb
+    source_verification: unknown
+    
