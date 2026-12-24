@@ -1,0 +1,58 @@
+id: qrl-daily
+name: QRL Daily
+project_type: infrastructure
+primary_category: network-operations
+secondary_categories: []
+capabilities:
+  - mining-pool
+  - analytics
+platforms:
+  - web
+keywords:
+  - mining
+  - pool
+  - randomx
+  - proof-of-work
+  - profit-switching
+  - xmrig
+maturity: beta
+availability: live
+qrl_relationship: integrated
+qrl_support:
+  - generation: 1.x
+    environments:
+      - mainnet
+description: |
+  Independent QRL 1.x mining pool with daily automatic QRL payouts. Not affiliated with the QRL Foundation. RandomX profit-switching between QRL and Monero, no minimum payout and a 0.9% pool fee. Open beta.
+publisher:
+  name: QRL Daily
+  url: https://qrldaily.com/
+maintainers:
+  - name: QRL Daily
+    contact: https://qrldaily.com/legal.html#contact
+source_availability: unavailable
+repositories: []
+links:
+  - type: website
+    url: https://qrldaily.com/
+    primary: true
+  - type: documentation
+    url: https://qrldaily.com/setup.html
+  - type: documentation
+    url: https://qrldaily.com/api.html
+  - type: support
+    url: https://qrldaily.com/legal.html#contact
+listed_at: '2026-12-24'
+data_updated_at: '2026-12-24'
+features:
+  - Daily automatic QRL payouts at 21:00 UTC with no minimum payout; the pool pays the QRL network fee
+  - RandomX profit-switching between QRL and Monero, with every payout made in QRL
+  - Public payout history with QRL explorer links, plus read-only JSON stats feeds
+  - Ready-made XMRig build for Windows, Linux and macOS, or standard XMRig and HiveOS setup
+logos:
+  - path: qrl-daily/icon.png
+    description: QRL Daily logo
+gallery:
+  - type: image
+    path: qrl-daily/home.png
+    caption: QRL Daily home page with live pool statistics.
